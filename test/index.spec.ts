@@ -693,3 +693,280 @@ describe('Table generation', () => {
 		expect(tables.get('Table 3')).lengthOf(6);
 	});
 });
+
+describe('Table generation', () => {
+	it.each([
+		// Format: { players, tarotPlayers, twoTablesPlayers, expectedDefaultTable, expectedTables }
+		{ 
+			desc: '0 player',
+			players: 0, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: []
+		},
+		{ 
+			desc: '1 players',
+			players: 1, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: []
+		},
+		{ 
+			desc: '2 players',
+			players: 2, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 2,
+			expectedTables: []
+		},
+		{ 
+			desc: '3 players',
+			players: 3, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 3,
+			expectedTables: []
+		},
+		{ 
+			desc: '4 players',
+			players: 4, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [{ name: 'Table 1', size: 4 }]
+		},
+		{ 
+			desc: '4 players WITH 4 who knows Tarot',
+			players: 4, 
+			tarotPlayers: 4, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [{ name: 'Table 1', size: 4 }]
+		},
+		{ 
+			desc: '5 players',
+			players: 5, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [{ name: 'Table 1', size: 4 }]
+		},
+		{ 
+			desc: '5 players WHO knows Tarot (1 regular)',
+			players: 5, 
+			tarotPlayers: 4, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [{ name: 'Table 1', size: 4 }]
+		},
+		{ 
+			desc: '5 players WHO knows Tarot (all)',
+			players: 5, 
+			tarotPlayers: 5, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [{ name: 'Table 1', size: 5 }]
+		},
+		{ 
+			desc: '6 players',
+			players: 6, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [{ name: 'Table 1', size: 6 }]
+		},
+		{ 
+			desc: '7 players WITHOUT any player on 2 tables',
+			players: 7, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [{ name: 'Table 1', size: 6 }]
+		},
+		{ 
+			desc: '7 players WITH 1 player who KNOWS how to play on 2 tables',
+			players: 7, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 1,
+			expectedDefaultTable: 0,
+			expectedTables: [{ name: 'Table 1', size: 7 }]
+		},
+		{ 
+			desc: '8 players',
+			players: 8, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 4 }
+			]
+		},
+		{ 
+			desc: '9 players',
+			players: 9, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 4 }
+			]
+		},
+		{ 
+			desc: '9 players WITH 5 who knows Tarot',
+			players: 9, 
+			tarotPlayers: 5, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 5 },
+				{ name: 'Table 2', size: 4 }
+			]
+		},
+		{ 
+			desc: '10 players',
+			players: 10, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 6 }
+			]
+		},
+		{ 
+			desc: '11 players',
+			players: 11, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 6 }
+			]
+		},
+		{ 
+			desc: '11 players WITH 1 player who KNOWS how to play on 2 tables',
+			players: 11, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 1,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 7 },
+				{ name: 'Table 2', size: 4 }
+			]
+		},
+		{ 
+			desc: '11 players WITH 1 player who KNOWS how to play on 2 tables + 5 who KNOWS Tarot',
+			players: 11, 
+			tarotPlayers: 5, 
+			twoTablesPlayers: 1,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 7 },
+				{ name: 'Table 2', size: 4 }
+			]
+		},
+		{ 
+			desc: '11 players WITH 5 who KNOWS Tarot',
+			players: 11, 
+			tarotPlayers: 5, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 5 },
+				{ name: 'Table 2', size: 6 }
+			]
+		},
+		{ 
+			desc: '12 players',
+			players: 12, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 4 },
+				{ name: 'Table 3', size: 4 }
+			]
+		},
+		{ 
+			desc: '13 players',
+			players: 13, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 1,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 4 },
+				{ name: 'Table 3', size: 4 }
+			]
+		},
+		{ 
+			desc: '13 players WITH 1 player who KNOWS how to play on 2 tables',
+			players: 13, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 1,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 7 },
+				{ name: 'Table 2', size: 6 }
+			]
+		},
+		{ 
+			desc: '14 players',
+			players: 14, 
+			tarotPlayers: 0, 
+			twoTablesPlayers: 0,
+			expectedDefaultTable: 0,
+			expectedTables: [
+				{ name: 'Table 1', size: 4 },
+				{ name: 'Table 2', size: 4 },
+				{ name: 'Table 3', size: 6 }
+			]
+		},
+	])('$desc', async ({ 
+		players, 
+		tarotPlayers, 
+		twoTablesPlayers, 
+		expectedDefaultTable, 
+		expectedTables 
+	}) => {
+		// Generate players dynamically
+		const allPlayers = [];
+		
+		// Add players
+		for (let i = 1; i <= tarotPlayers; i++) {
+			allPlayers.push(readyPlayerTarot(`tarot player (${i})`));
+		}
+		
+		for (let i = 1; i <= twoTablesPlayers; i++) {
+			allPlayers.push(readyPlayerTwoTables(`player on two tables (${i})`));
+		}
+		
+		const regularPlayers = players - tarotPlayers - twoTablesPlayers;
+		for (let i = 1; i <= regularPlayers; i++) {
+			allPlayers.push(readyPlayer(`player ${i}`));
+		}
+		
+		// Generate the table
+		const tables = new Map([[DEFAULT_TABLE, new Map(allPlayers.map(p => [p.name, p]))]]);
+		generateTables(tables);
+
+		if (expectedDefaultTable !== undefined) {
+			expect(tables.get(DEFAULT_TABLE)).lengthOf(expectedDefaultTable);
+		} else {
+			expect(tables.has(DEFAULT_TABLE)).toBe(false);
+		}
+		
+		expectedTables.forEach(table => {
+			expect(tables.has(table.name)).toBe(true);
+			expect(tables.get(table.name)).lengthOf(table.size);
+		});
+	});
+});
+
+
